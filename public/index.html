@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>婚礼幸运大抽奖</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div id="app" :class="{ 'finished-bg': isFinished }" v-cloak>
+        <!-- 头部标题 -->
+        <header>
+            <h1 @click="handleHiddenReset" class="title-reset">囍 婚礼幸运大抽奖 囍</h1>
+        </header>
+
+        <!-- 主要内容区 -->
+        <main v-if="!isFinished">
+            <!-- 当前奖品展示 -->
+            <div class="gift-container">
+                <div class="gift-label">本轮奖品</div>
+                <div class="gift-name">{{ currentGift ? currentGift.name : '加载中...' }}</div>
+            </div>
+
+            <!-- 滚动数字区 -->
+            <div class="lottery-box">
+                <div class="number-display" :class="{ 'rolling': isRolling }">
+                    {{ displayNumber }}
+                </div>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="controls">
+                <button v-if="!isRolling" @click="startRolling" class="btn btn-start">开始抽奖</button>
+                <button v-else @click="stopRolling" class="btn btn-stop" :disabled="isStopping">停止</button>
+            </div>
+        </main>
+
+        <!-- 结束/中奖记录页面 -->
+        <main v-else class="records-page">
+            <h2>🎉 中奖名单 🎉</h2>
+            <div class="records-list">
+                <div v-for="gift in allGifts" :key="gift.id" class="record-item">
+                    <span class="gift-name">{{ gift.name }}</span>
+                    <span class="winner-number">No. {{ gift.winner }}</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- 中奖弹窗 -->
+        <div v-if="showResultModal" class="modal-overlay">
+            <div class="modal-content">
+                <h3>🎉 恭喜中奖 🎉</h3>
+                <p class="winner-announce">幸运号码</p>
+                <div class="winner-number-large">{{ resultNumber }}</div>
+                <p class="winner-gift">获得：{{ currentGift.name }}</p>
+                <button @click="confirmResult" class="btn btn-confirm">确认领取</button>
+            </div>
+        </div>
+
+        <!-- 隐藏的重置按钮 (右下角透明区域) - 已移除，改为点击标题 -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

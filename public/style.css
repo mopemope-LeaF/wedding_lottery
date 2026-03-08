@@ -1,0 +1,209 @@
+:root {
+    --primary-red: #D32F2F;
+    --dark-red: #B71C1C;
+    --gold: #FFD700;
+    --light-gold: #FFF8E1;
+    --text-color: #333;
+}
+
+[v-cloak] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft YaHei", "SimHei", serif;
+    background-color: var(--primary-red);
+    background-image: radial-gradient(circle, #e53935 10%, #b71c1c 90%);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app {
+    width: 100%;
+    max-width: 1000px;
+    height: 90vh;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    border: 5px solid var(--gold);
+    padding: 20px;
+}
+
+header h1 {
+    color: var(--dark-red);
+    font-size: 3rem;
+    margin: 20px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 10px;
+}
+
+.title-reset {
+    user-select: none;
+    cursor: default;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    justify-content: space-around;
+}
+
+/* 奖品展示 */
+.gift-container {
+    text-align: center;
+}
+
+.gift-label {
+    font-size: 1.5rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.gift-name {
+    font-size: 3rem;
+    color: var(--dark-red);
+    font-weight: bold;
+}
+
+/* 滚动数字区 */
+.lottery-box {
+    width: 300px;
+    height: 200px;
+    background: #333;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 5px solid var(--gold);
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+.number-display {
+    font-size: 8rem;
+    color: var(--gold);
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 15px 50px;
+    font-size: 2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    font-family: inherit;
+    font-weight: bold;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-start {
+    background: linear-gradient(to bottom, #FFEB3B, #FBC02D);
+    color: var(--dark-red);
+    box-shadow: 0 5px 15px rgba(251, 192, 45, 0.4);
+}
+
+.btn-stop {
+    background: linear-gradient(to bottom, #ef5350, #c62828);
+    color: white;
+    box-shadow: 0 5px 15px rgba(198, 40, 40, 0.4);
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* 记录页面 */
+.records-page {
+    overflow-y: auto;
+    width: 80%;
+}
+
+.records-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.record-item {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 15px 30px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.winner-number {
+    color: var(--dark-red);
+    font-weight: bold;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 5px solid var(--gold);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.winner-announce {
+    font-size: 1.5rem;
+    color: #666;
+}
+
+.winner-number-large {
+    font-size: 6rem;
+    color: var(--dark-red);
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.winner-gift {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: #333;
+}
